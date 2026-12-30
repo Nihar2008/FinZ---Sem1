@@ -1,0 +1,123 @@
+/* Shared scrollable comic reader for FinZ Episodes 02–05 */
+.comic-page {
+  background: #101827;
+  color: #f4f6f9;
+  min-height: 100vh;
+}
+
+.comic-hero {
+  text-align: center;
+  padding: 56px 20px 32px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.comic-eyebrow {
+  margin: 0 0 12px;
+  color: #e6bd70;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.comic-hero h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1.6px;
+  line-height: 1.08;
+}
+
+.comic-hero p {
+  margin: 0 auto;
+  max-width: 560px;
+  color: #b7c2d1;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.comic-stream {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 48px;
+}
+
+.comic-panel {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #172235;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.comic-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.comic-takeaway {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto 40px;
+  padding: 26px 28px;
+  border-radius: 14px;
+  border-left: 4px solid #e6bd70;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.comic-takeaway strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #e6bd70;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.comic-takeaway p {
+  margin: 0;
+  color: #e4eaf2;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.comic-nav {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.comic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.comic-btn:hover { transform: translateY(-2px); }
+
+.comic-btn-primary {
+  background: #e6bd70;
+  color: #172033;
+}
+
+.comic-btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e4eaf2;
+}

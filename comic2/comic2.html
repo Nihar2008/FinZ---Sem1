@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EP 02: The Silent Thief | FinZ Comics</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0d1626;
+      color: #f4f6f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .back-link {
+      display: inline-block;
+      margin: 28px auto 0;
+      color: #9fb0c7;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .back-link:hover { color: #e6bd70; }
+    .comic-header {
+      text-align: center;
+      padding: 16px 20px 28px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 12px 0 8px;
+      color: #e6bd70;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .comic-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .subtitle {
+      margin: 0 0 12px;
+      color: #e6bd70;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .comic-header p.desc {
+      margin: 0 auto;
+      max-width: 540px;
+      color: #b7c2d1;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .comic-stream {
+      width: min(680px, calc(100% - 28px));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 36px;
+    }
+    .comic-panel {
+      margin: 0;
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .comic-panel img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .comic-takeaway {
+      width: min(680px, calc(100% - 28px));
+      margin: 0 auto 32px;
+      padding: 22px 24px;
+      border-radius: 10px;
+      border-left: 4px solid #e6bd70;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .comic-takeaway strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #e6bd70;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .comic-takeaway p {
+      margin: 0;
+      color: #e4eaf2;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .comic-nav {
+      width: min(680px, calc(100% - 28px));
+      margin: 0 auto;
+      padding-bottom: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-primary { background: #e6bd70; color: #172033; }
+    .btn-secondary { border: 1px solid rgba(255, 255, 255, 0.25); color: #e4eaf2; }
+  </style>
+</head>
+<body>
+  <header class="comic-header">
+    <a class="back-link" href="../learn.html">← Back to all comics</a>
+    <p class="eyebrow">FINZ COMICS · EPISODE 02</p>
+    <h1>The Silent Thief</h1>
+    <p class="subtitle">Inflation &amp; Purchasing Power</p>
+    <p class="desc">Arjun locks ₹1,00,000 safely away for 10 years, convinced not a single rupee is at risk—until he visits the showroom.</p>
+  </header>
+
+  <main>
+    <section class="comic-stream" aria-label="Comic panels">
+      <figure class="comic-panel"><img src="part_1.png" alt="The Silent Thief — Part 1"></figure>
+      <figure class="comic-panel"><img src="part_2.png" alt="The Silent Thief — Part 2"></figure>
+      <figure class="comic-panel"><img src="part_3.png" alt="The Silent Thief — Part 3"></figure>
+      <figure class="comic-panel"><img src="part_4.png" alt="The Silent Thief — Part 4"></figure>
+      <figure class="comic-panel"><img src="part_5.png" alt="The Silent Thief — Part 5"></figure>
+    </section>
+
+    <aside class="comic-takeaway">
+      <strong>The Takeaway</strong>
+      <p>Inflation doesn't steal the notes in your wallet—it quietly steals what those notes can buy. Simply holding idle cash means losing purchasing power over time.</p>
+    </aside>
+
+    <nav class="comic-nav" aria-label="Episode navigation">
+      <a class="btn btn-secondary" href="../learn.html">← All Comics</a>
+      <a class="btn btn-primary" href="../comic3/comic3.html">Next: EP 03 →</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* Comic reader styles. This file is inside /comic1/ */
+.comic-reader-page { background:#101827; }
+.reader-hero {
+  color:#fff; text-align:center;
+  padding:2.5rem 22px 2rem;
+  background:radial-gradient(circle at 50% 0%,rgba(230,185,95,.18),transparent 42%),#101827;
+}
+.reader-wrap { width:min(900px,100%); margin:0 auto; }
+.back-link { display:inline-block; color:#e7c477; text-decoration:none; font-weight:750; margin-bottom:1.8rem; }
+.reader-eyebrow,.takeaway-eyebrow { color:#e7c477; font-size:.72rem; font-weight:850; letter-spacing:.16em; }
+.reader-hero h1 { color:#fff; font-size:clamp(2.8rem,6vw,5rem); letter-spacing:-.05em; line-height:1; margin:.45rem 0; }
+.reader-subtitle { color:#e7c477; text-transform:uppercase; font-weight:900; letter-spacing:.12em; margin:.7rem 0 1rem; }
+.reader-description { max-width:650px; margin:0 auto 1.2rem; color:#c6ced9; line-height:1.7; }
+.reader-meta { display:flex; justify-content:center; flex-wrap:wrap; gap:.7rem; color:#aeb8c7; font-size:.68rem; font-weight:800; letter-spacing:.1em; }
+.chapter-nav {
+  position:sticky; top:0; z-index:20; display:flex; justify-content:center; gap:.65rem;
+  padding:.8rem 1rem; background:rgba(9,15,26,.95); border-block:1px solid #ffffff18;
+  backdrop-filter:blur(12px);
+}
+.chapter-nav a {
+  display:grid; place-items:center; width:42px; height:38px; border:1px solid #657083;
+  border-radius:5px; color:#f4e8cf; text-decoration:none; font-size:.78rem; font-weight:900;
+}
+.chapter-nav a:hover { background:#e7c477; color:#111827; border-color:#e7c477; }
+.comic-pages { width:min(100%,1050px); margin:0 auto; padding:1.5rem clamp(.45rem,3vw,2rem) 3rem; }
+.comic-page { margin:0 auto 2rem; scroll-margin-top:82px; background:#f5eddf; padding:.55rem; box-shadow:0 18px 40px rgba(0,0,0,.28); }
+.comic-page figcaption { display:flex; justify-content:space-between; gap:1rem; padding:.55rem .65rem; color:#172033; font-size:.7rem; font-weight:900; letter-spacing:.09em; text-transform:uppercase; }
+.comic-page img { display:block; width:100%; height:auto; background:#172033; }
+.story-takeaway { text-align:center; padding:3.5rem 22px; background:#f4efe6; color:#172033; }
+.story-takeaway h2 { max-width:760px; margin:.5rem auto 1rem; font-size:clamp(2rem,4vw,3.2rem); letter-spacing:-.04em; line-height:1.08; }
+.story-takeaway p:not(.takeaway-eyebrow) { max-width:720px; margin:0 auto 1.6rem; color:#5f6b7b; line-height:1.8; }
+.reader-button { display:inline-block; padding:.85rem 1.2rem; border-radius:5px; background:#17243a; color:#fff; text-decoration:none; font-weight:800; }
+@media(max-width:600px) {
+  .reader-hero { padding-top:1.8rem; }
+  .comic-pages { padding-left:.25rem; padding-right:.25rem; }
+  .comic-page { padding:.25rem; margin-bottom:1.1rem; }
+  .comic-page figcaption { font-size:.62rem; }
+  .chapter-nav { gap:.45rem; }
+  .chapter-nav a { width:38px; height:36px; }
+}

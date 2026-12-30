@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore SIP compounding, step-up investing, and inflation-adjusted returns with FinZ's interactive SIP calculator.">
+  <title>SIP Calculator | FinZ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sip-calculator.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">FinZ</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="compare.html">Compare Funds</a>
+      <a href="learn.html">Learn</a>
+      <a href="sip-calculator.html" aria-current="page">SIP Calculator</a>
+      <a href="platforms.html">Investment Platforms</a>
+    </nav>
+  </header>
+
+  <main class="sip-page">
+    <section class="sip-hero">
+      <div class="sip-hero-inner">
+        <p class="eyebrow">02 / INTERACTIVE WEALTH TIME MACHINE</p>
+        <h1>See the SIP math.</h1>
+        <p class="sip-intro">
+          Don't just calculate a number—test how time, annual step-ups, and inflation reshape your future wealth in real time.
+        </p>
+
+        <div class="preset-bar" role="group" aria-label="Quick goal presets">
+          <span class="preset-label">Try a scenario:</span>
+          <button type="button" class="preset-btn is-active" data-monthly="5000" data-rate="12" data-years="15" data-stepup="0">Starter (₹5k · 15y)</button>
+          <button type="button" class="preset-btn" data-monthly="10000" data-rate="12" data-years="10" data-stepup="10">First Big Goal</button>
+          <button type="button" class="preset-btn" data-monthly="15000" data-rate="12" data-years="20" data-stepup="10">Long-Term Wealth</button>
+          <button type="button" class="preset-btn" data-monthly="25000" data-rate="13" data-years="25" data-stepup="10">Early Retirement</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sip-workspace" aria-label="SIP Calculator">
+      <div class="calc-shell">
+        <!-- Left: Controls -->
+        <div class="calc-controls">
+          <div class="control-group">
+            <div class="control-head">
+              <label for="monthlyRange">Monthly Investment</label>
+              <div class="value-pill">
+                <span>₹</span>
+                <input type="number" id="monthlyInput" min="500" max="200000" step="500" value="5000" aria-label="Monthly investment in rupees">
+              </div>
+            </div>
+            <input type="range" id="monthlyRange" min="500" max="100000" step="500" value="5000">
+            <div class="range-marks"><span>₹500</span><span>₹50,000</span><span>₹1,00,000</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-head">
+              <label for="rateRange">Expected Annual Return</label>
+              <div class="value-pill">
+                <input type="number" id="rateInput" min="1" max="30" step="0.5" value="12" aria-label="Expected annual return percentage">
+                <span>%</span>
+              </div>
+            </div>
+            <input type="range" id="rateRange" min="1" max="25" step="0.5" value="12">
+            <div class="range-marks"><span>1%</span><span>12%</span><span>25%</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-head">
+              <label for="yearsRange">Time Period</label>
+              <div class="value-pill">
+                <input type="number" id="yearsInput" min="1" max="40" step="1" value="15" aria-label="Time period in years">
+                <span>Yrs</span>
+              </div>
+            </div>
+            <input type="range" id="yearsRange" min="1" max="40" step="1" value="15">
+            <div class="range-marks"><span>1 Yr</span><span>20 Yrs</span><span>40 Yrs</span></div>
+          </div>
+
+          <!-- Showstopper Toggles -->
+          <div class="toggles-panel">
+            <div class="toggle-row">
+              <div>
+                <strong>Annual Step-Up SIP</strong>
+                <p>Increase your SIP every year as income grows</p>
+              </div>
+              <label class="switch" aria-label="Enable annual step-up SIP">
+                <input type="checkbox" id="stepupToggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="sub-control" id="stepupBox" hidden>
+              <div class="control-head">
+                <label for="stepupRange">Yearly increase</label>
+                <span class="mini-badge" id="stepupValue">10% / yr</span>
+              </div>
+              <input type="range" id="stepupRange" min="5" max="25" step="1" value="10">
+            </div>
+
+            <div class="toggle-divider"></div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Adjust for Inflation</strong>
+                <p>See what your corpus buys in today's money</p>
+              </div>
+              <label class="switch" aria-label="Adjust results for inflation">
+                <input type="checkbox" id="inflationToggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="sub-control" id="inflationBox" hidden>
+              <div class="control-head">
+                <label for="inflationRange">Assumed inflation rate</label>
+                <span class="mini-badge" id="inflationValue">6% / yr</span>
+              </div>
+              <input type="range" id="inflationRange" min="3" max="10" step="0.5" value="6">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual Output Dashboard -->
+        <div class="calc-results">
+          <div class="results-header">
+            <div>
+              <p class="results-eyebrow" id="modeLabel">ESTIMATED FUTURE VALUE (NOMINAL)</p>
+              <h2 class="big-total" id="totalValue">₹25.23 L</h2>
+            </div>
+            <div class="multiplier-badge" id="multiplierBadge">2.8x your money</div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-box">
+              <span class="stat-dot dot-invested"></span>
+              <span class="stat-label">Invested Amount</span>
+              <strong id="investedValue">₹9.00 L</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-dot dot-returns"></span>
+              <span class="stat-label">Estimated Returns</span>
+              <strong id="returnsValue">₹16.23 L</strong>
+            </div>
+            <div class="stat-box" id="crossoverBox">
+              <span class="stat-dot dot-magic"></span>
+              <span class="stat-label">Compounding Crossover</span>
+              <strong id="crossoverValue">Year 11</strong>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-legend">
+              <span><i class="swatch swatch-invested"></i> Total Invested</span>
+              <span><i class="swatch swatch-total"></i> Total Value</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="sipChart" width="760" height="300" aria-label="Growth chart showing invested amount vs total value over time"></canvas>
+            </div>
+          </div>
+
+          <!-- Split Bar -->
+          <div class="ratio-bar-wrap">
+            <div class="ratio-bar">
+              <div class="ratio-invested" id="ratioInvested" style="width: 36%;"></div>
+              <div class="ratio-returns" id="ratioReturns" style="width: 64%;"></div>
+            </div>
+            <div class="ratio-labels">
+              <span id="ratioInvestedText">36% Principal</span>
+              <span id="ratioReturnsText">64% Returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Behavioral Finance Insight Cards -->
+      <div class="insights-grid">
+        <article class="insight-card insight-dark">
+          <p class="eyebrow">THE COST OF WAITING</p>
+          <h3 id="delayHeadline">Delaying by 5 years hits hard.</h3>
+          <p id="delayBody">If you start 5 years later, you would need a much higher monthly SIP to reach the exact same target.</p>
+        </article>
+        <article class="insight-card">
+          <p class="eyebrow">COMPOUNDING MILESTONE</p>
+          <h3 id="milestoneHeadline">Your money starts working harder than you.</h3>
+          <p id="milestoneBody">In the crossover year, your accumulated returns overtake the total cash you put in from your pocket.</p>
+        </article>
+      </div>
+
+      <p class="calc-disclaimer">
+        <strong>Educational illustration only:</strong> Mutual fund returns are not guaranteed and are subject to market risks. This calculator uses standard monthly compounding formulas for hypothetical planning and does not constitute investment advice.
+      </p>
+    </section>
+
+    <section class="closing-section">
+      <p class="eyebrow">READY FOR THE NEXT STEP?</p>
+      <h2>Explore where to start.</h2>
+      <p>Compare popular Indian investment platforms and learn what to check before opening an account.</p>
+      <a href="platforms.html" class="button button-primary">Know the Platforms →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">FinZ</a>
+    <p>Financial knowledge for a more informed generation.</p>
+    <nav aria-label="Footer navigation">
+      <a href="about.html">About</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="copyright">© 2026 FinZ. Educational project.</p>
+    <p class="disclaimer">FinZ is an educational platform, not an investment adviser. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.</p>
+  </footer>
+
+  <script>
+    const els = {
+      monthlyRange: document.getElementById('monthlyRange'),
+      monthlyInput: document.getElementById('monthlyInput'),
+      rateRange: document.getElementById('rateRange'),
+      rateInput: document.getElementById('rateInput'),
+      yearsRange: document.getElementById('yearsRange'),
+      yearsInput: document.getElementById('yearsInput'),
+      stepupToggle: document.getElementById('stepupToggle'),
+      stepupBox: document.getElementById('stepupBox'),
+      stepupRange: document.getElementById('stepupRange'),
+      stepupValue: document.getElementById('stepupValue'),
+      inflationToggle: document.getElementById('inflationToggle'),
+      inflationBox: document.getElementById('inflationBox'),
+      inflationRange: document.getElementById('inflationRange'),
+      inflationValue: document.getElementById('inflationValue'),
+      modeLabel: document.getElementById('modeLabel'),
+      totalValue: document.getElementById('totalValue'),
+      multiplierBadge: document.getElementById('multiplierBadge'),
+      investedValue: document.getElementById('investedValue'),
+      returnsValue: document.getElementById('returnsValue'),
+      crossoverValue: document.getElementById('crossoverValue'),
+      ratioInvested: document.getElementById('ratioInvested'),
+      ratioReturns: document.getElementById('ratioReturns'),
+      ratioInvestedText: document.getElementById('ratioInvestedText'),
+      ratioReturnsText: document.getElementById('ratioReturnsText'),
+      delayHeadline: document.getElementById('delayHeadline'),
+      delayBody: document.getElementById('delayBody'),
+      milestoneHeadline: document.getElementById('milestoneHeadline'),
+      milestoneBody: document.getElementById('milestoneBody'),
+      canvas: document.getElementById('sipChart'),
+      presets: document.querySelectorAll('.preset-btn')
+    };
+
+    function formatINR(amount) {
+      if (amount >= 1e7) return `₹${(amount / 1e7).toFixed(2)} Cr`;
+      if (amount >= 1e5) return `₹${(amount / 1e5).toFixed(2)} L`;
+      return `₹${Math.round(amount).toLocaleString('en-IN')}`;
+    }
+
+    function simulateSIP(monthly, annualRate, years, stepupPct, inflationPct) {
+      const r = annualRate / 100 / 12;
+      let balance = 0;
+      let invested = 0;
+      let currentMonthly = monthly;
+      let crossoverYear = null;
+      const points = [{ year: 0, invested: 0, total: 0 }];
+
+      for (let y = 1; y <= years; y++) {
+        for (let m = 1; m <= 12; m++) {
+          balance = (balance + currentMonthly) * (1 + r);
+          invested += currentMonthly;
+        }
+        const factor = inflationPct > 0 ? Math.pow(1 + inflationPct / 100, y) : 1;
+        const realTotal = balance / factor;
+        points.push({ year: y, invested, total: realTotal });
+
+        if (crossoverYear === null && realTotal - invested > invested) {
+          crossoverYear = y;
+        }
+        currentMonthly *= (1 + stepupPct / 100);
+      }
+
+      const finalTotal = points[points.length - 1].total;
+      return {
+        points,
+        invested,
+        total: finalTotal,
+        returns: Math.max(0, finalTotal - invested),
+        crossoverYear
+      };
+    }
+
+    function drawChart(points) {
+      const canvas = els.canvas;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const pad = { top: 20, right: 18, bottom: 30, left: 56 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const maxVal = Math.max(...points.map(p => p.total), 1) * 1.08;
+      const xFor = i => pad.left + (i / (points.length - 1)) * plotW;
+      const yFor = v => pad.top + plotH - (v / maxVal) * plotH;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+      ctx.font = '10px DM Sans, sans-serif';
+      ctx.fillStyle = '#9db1a0';
+      ctx.textAlign = 'right';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxVal / 4) * g;
+        const y = yFor(val);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(W - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(g === 0 ? '₹0' : formatINR(val), pad.left - 8, y + 3);
+      }
+
+      // Total Value Area
+      const totalGrad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      totalGrad.addColorStop(0, 'rgba(186, 241, 124, 0.38)');
+      totalGrad.addColorStop(1, 'rgba(186, 241, 124, 0.02)');
+      ctx.beginPath();
+      points.forEach((p, i) => (i === 0 ? ctx.moveTo(xFor(i), yFor(p.total)) : ctx.lineTo(xFor(i), yFor(p.total))));
+      ctx.lineTo(xFor(points.length - 1), pad.top + plotH);
+      ctx.lineTo(xFor(0), pad.top + plotH);
+      ctx.closePath();
+      ctx.fillStyle = totalGrad;
+      ctx.fill();
+
+      // Invested Area
+      ctx.beginPath();
+      points.forEach((p, i) => (i === 0 ? ctx.moveTo(xFor(i), yFor(p.invested)) : ctx.lineTo(xFor(i), yFor(p.invested))));
+      ctx.lineTo(xFor(points.length - 1), pad.top + plotH);
+      ctx.lineTo(xFor(0), pad.top + plotH);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.fill();
+
+      // Total Line
+      ctx.beginPath();
+      points.forEach((p, i) => (i === 0 ? ctx.moveTo(xFor(i), yFor(p.total)) : ctx.lineTo(xFor(i), yFor(p.total))));
+      ctx.strokeStyle = '#baf17c';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Invested Line
+      ctx.beginPath();
+      points.forEach((p, i) => (i === 0 ? ctx.moveTo(xFor(i), yFor(p.invested)) : ctx.lineTo(xFor(i), yFor(p.invested))));
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // X-axis year labels
+      ctx.fillStyle = '#9db1a0';
+      ctx.textAlign = 'center';
+      const step = Math.max(1, Math.ceil((points.length - 1) / 5));
+      for (let i = 0; i < points.length; i += step) {
+        ctx.fillText(`Yr ${points[i].year}`, xFor(i), H - 10);
+      }
+      if ((points.length - 1) % step !== 0) {
+        ctx.fillText(`Yr ${points[points.length - 1].year}`, xFor(points.length - 1), H - 10);
+      }
+    }
+
+    function update() {
+      const monthly = Math.max(500, Number(els.monthlyInput.value) || 500);
+      const rate = Math.min(30, Math.max(1, Number(els.rateInput.value) || 1));
+      const years = Math.min(40, Math.max(1, Number(els.yearsInput.value) || 1));
+      const stepup = els.stepupToggle.checked ? Number(els.stepupRange.value) : 0;
+      const inflation = els.inflationToggle.checked ? Number(els.inflationRange.value) : 0;
+
+      els.stepupBox.hidden = !els.stepupToggle.checked;
+      els.inflationBox.hidden = !els.inflationToggle.checked;
+      els.stepupValue.textContent = `${els.stepupRange.value}% / yr`;
+      els.inflationValue.textContent = `${els.inflationRange.value}% / yr`;
+
+      const res = simulateSIP(monthly, rate, years, stepup, inflation);
+
+      els.modeLabel.textContent = inflation > 0
+        ? `TODAY'S PURCHASING POWER (AT ${inflation}% INFLATION)`
+        : 'ESTIMATED FUTURE VALUE (NOMINAL)';
+      els.totalValue.textContent = formatINR(res.total);
+      els.investedValue.textContent = formatINR(res.invested);
+      els.returnsValue.textContent = formatINR(res.returns);
+      els.multiplierBadge.textContent = `${(res.total / res.invested).toFixed(1)}x your money`;
+      els.crossoverValue.textContent = res.crossoverYear ? `Year ${res.crossoverYear}` : 'Not yet';
+
+      const invPct = Math.round((res.invested / Math.max(res.total, 1)) * 100);
+      const retPct = 100 - invPct;
+      els.ratioInvested.style.width = `${invPct}%`;
+      els.ratioReturns.style.width = `${retPct}%`;
+      els.ratioInvestedText.textContent = `${invPct}% Principal`;
+      els.ratioReturnsText.textContent = `${retPct}% Returns`;
+
+      // Cost of waiting 5 years
+      if (years > 6) {
+        const delayed = simulateSIP(monthly, rate, years - 5, stepup, inflation);
+        const gap = Math.max(0, res.total - delayed.total);
+        els.delayHeadline.textContent = `Waiting 5 years costs ${formatINR(gap)}.`;
+        els.delayBody.textContent = `Starting 5 years later leaves you with ${formatINR(delayed.total)} instead of ${formatINR(res.total)}—even with the same monthly effort.`;
+      } else {
+        els.delayHeadline.textContent = 'Time is your biggest multiplier.';
+        els.delayBody.textContent = 'Extend your horizon past 10 years to watch compounding accelerate past your own deposits.';
+      }
+
+      if (res.crossoverYear) {
+        els.milestoneHeadline.textContent = `Crossover hits in Year ${res.crossoverYear}.`;
+        els.milestoneBody.textContent = `After Year ${res.crossoverYear}, your accumulated returns are larger than every rupee you invested yourself.`;
+      } else {
+        els.milestoneHeadline.textContent = 'Keep compounding going.';
+        els.milestoneBody.textContent = 'With this rate and duration, returns haven’t overtaken your principal yet—try a longer horizon or higher step-up.';
+      }
+
+      drawChart(res.points);
+    }
+
+    function syncPair(rangeEl, inputEl) {
+      rangeEl.addEventListener('input', () => { inputEl.value = rangeEl.value; clearActivePreset(); update(); });
+      inputEl.addEventListener('input', () => { rangeEl.value = inputEl.value; clearActivePreset(); update(); });
+    }
+
+    function clearActivePreset() {
+      els.presets.forEach(b => b.classList.remove('is-active'));
+    }
+
+    syncPair(els.monthlyRange, els.monthlyInput);
+    syncPair(els.rateRange, els.rateInput);
+    syncPair(els.yearsRange, els.yearsInput);
+    [els.stepupToggle, els.stepupRange, els.inflationToggle, els.inflationRange].forEach(el => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+
+    els.presets.forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearActivePreset();
+        btn.classList.add('is-active');
+        els.monthlyRange.value = els.monthlyInput.value = btn.dataset.monthly;
+        els.rateRange.value = els.rateInput.value = btn.dataset.rate;
+        els.yearsRange.value = els.yearsInput.value = btn.dataset.years;
+        const su = Number(btn.dataset.stepup);
+        els.stepupToggle.checked = su > 0;
+        if (su > 0) els.stepupRange.value = su;
+        update();
+      });
+    });
+
+    window.addEventListener('resize', update);
+    update();
+  </script>
+</body>
+</html>

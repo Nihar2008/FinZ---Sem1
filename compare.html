@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare top Indian mutual funds side-by-side on expense ratio, returns, AUM, risk, and exit load on FinZ.">
+  <title>Mutual Fund Comparison | FinZ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cmp-hero,
+    .cmp-workspace {
+      padding-left: max(5.5vw, calc((100vw - 1220px) / 2));
+      padding-right: max(5.5vw, calc((100vw - 1220px) / 2));
+    }
+
+    .cmp-hero {
+      padding-top: 64px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 86% 20%, rgba(186, 241, 124, 0.24), transparent 34%),
+        var(--bg);
+    }
+
+    .cmp-hero h1 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 800;
+      letter-spacing: -2.2px;
+      line-height: 1.06;
+    }
+
+    .cmp-intro {
+      max-width: 640px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .cmp-workspace {
+      padding-top: 38px;
+      padding-bottom: 76px;
+    }
+
+    /* Controls bar */
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #d1dccf;
+      background: #fff;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+
+    .filter-btn:hover { border-color: #7caa59; background: var(--green-soft); }
+    .filter-btn.is-active { background: #17231d; border-color: #17231d; color: var(--green); }
+
+    .search-box {
+      padding: 9px 14px;
+      min-width: 240px;
+      border-radius: 999px;
+      border: 1px solid #cfd9cd;
+      background: #fff;
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-box:focus { border-color: #254333; }
+
+    /* Selector slots (up to 4 funds) */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .selector-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(23, 35, 29, 0.04);
+    }
+
+    .selector-card label {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .selector-card select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #cfd9cd;
+      background: #f8faf6;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Comparison Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow-x: auto;
+      box-shadow: 0 14px 36px rgba(23, 35, 29, 0.06);
+    }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    .cmp-table thead th {
+      background: #17231d;
+      color: #f2f7ed;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .cmp-table thead th small {
+      display: block;
+      margin-top: 4px;
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .cmp-table tbody th {
+      width: 18%;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      background: #f8faf6;
+    }
+
+    .cmp-table tr:last-child th,
+    .cmp-table tr:last-child td { border-bottom: 0; }
+
+    .best-cell {
+      background: #edf8e2;
+      color: #1f3d16;
+      font-weight: 800;
+    }
+
+    .best-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--green);
+      color: #17231d;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .neg-val { color: #b42318; font-weight: 700; }
+
+    .risk-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fee4e2;
+      color: #912018;
+    }
+
+    .stars { color: #d97706; letter-spacing: 1px; font-size: 12px; }
+
+    /* Visual Bar Comparison */
+    .chart-panel {
+      margin-top: 28px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: #17231d;
+      color: #f2f7ed;
+      box-shadow: 0 18px 42px rgba(23, 35, 29, 0.16);
+    }
+
+    .chart-panel h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .chart-panel p {
+      margin: 0 0 22px;
+      font-size: 12px;
+      color: #aebcaf;
+    }
+
+    .bar-group {
+      margin-bottom: 18px;
+    }
+
+    .bar-group:last-child { margin-bottom: 0; }
+
+    .bar-title {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .bar-fill-3y {
+      height: 100%;
+      border-radius: 999px;
+      background: #9ad1ff;
+      transition: width 350ms ease;
+    }
+
+    .bar-fill-5y {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+      transition: width 350ms ease;
+    }
+
+    .bar-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 11px;
+      color: #c5d1c6;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Full Directory Table */
+    .all-funds-section {
+      margin-top: 44px;
+    }
+
+    .all-funds-section h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+    }
+
+    .all-funds-section > p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .disclaimer-line {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 980px) {
+      .cmp-hero, .cmp-workspace { padding-left: 28px; padding-right: 28px; }
+      .selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 650px) {
+      .cmp-hero, .cmp-workspace { padding-left: 18px; padding-right: 18px; }
+      .selector-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">FinZ</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="platforms.html">Investment Platforms</a>
+      <a href="compare.html" aria-current="page">Compare Funds</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cmp-hero">
+      <p class="eyebrow">FINZ MUTUAL FUND EXPLORER · 2026 SNAPSHOT</p>
+      <h1>Compare mutual funds side-by-side.</h1>
+      <p class="cmp-intro">
+        Select up to four Indian Direct-Growth mutual funds to compare expense ratios, 1Y/3Y/5Y/10Y annualised returns, fund size (AUM), NAV, and exit loads—all directly inside FinZ.
+      </p>
+    </section>
+
+    <section class="cmp-workspace" aria-label="Mutual fund comparison workspace">
+      <div class="controls-top">
+        <div class="filter-bar" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-btn is-active" data-cat="All">All (14)</button>
+          <button type="button" class="filter-btn" data-cat="Flexi Cap">Flexi Cap</button>
+          <button type="button" class="filter-btn" data-cat="Large Cap & Index">Large Cap &amp; Index</button>
+          <button type="button" class="filter-btn" data-cat="Mid Cap">Mid Cap</button>
+          <button type="button" class="filter-btn" data-cat="Small Cap">Small Cap</button>
+          <button type="button" class="filter-btn" data-cat="Sectoral">Sectoral</button>
+        </div>
+        <input type="search" id="fundSearch" class="search-box" placeholder="Search fund name…" aria-label="Search mutual funds">
+      </div>
+
+      <div class="selector-grid">
+        <div class="selector-card">
+          <label for="slot0">Compare Slot 1</label>
+          <select id="slot0"></select>
+        </div>
+        <div class="selector-card">
+          <label for="slot1">Compare Slot 2</label>
+          <select id="slot1"></select>
+        </div>
+        <div class="selector-card">
+          <label for="slot2">Compare Slot 3</label>
+          <select id="slot2"></select>
+        </div>
+        <div class="selector-card">
+          <label for="slot3">Compare Slot 4</label>
+          <select id="slot3"></select>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="cmp-table" id="cmpTable">
+          <thead id="cmpHead"></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Visual 3Y vs 5Y Bar Comparison -->
+      <div class="chart-panel">
+        <h2>3-Year vs. 5-Year Return Comparison</h2>
+        <p>Annualised percentage returns for the currently selected funds (visual scale up to 30%).</p>
+        <div id="barChartArea"></div>
+        <div class="bar-legend">
+          <span><i class="dot" style="background:#9ad1ff"></i> 3Y Return (%)</span>
+          <span><i class="dot" style="background:var(--green)"></i> 5Y Return (%)</span>
+        </div>
+      </div>
+
+      <!-- Full Master List Table -->
+      <div class="all-funds-section">
+        <h2>All Listed Direct-Growth Mutual Funds</h2>
+        <p>Click any category pill or use the search box above to filter this master directory.</p>
+        <div class="table-card">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Fund Name</th>
+                <th>Category</th>
+                <th>NAV (₹)</th>
+                <th>Expense Ratio</th>
+                <th>1Y Return</th>
+                <th>3Y Return</th>
+                <th>5Y Return</th>
+                <th>AUM (₹ Cr)</th>
+              </tr>
+            </thead>
+            <tbody id="allFundsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="disclaimer-line">
+        <strong>Data &amp; Educational Disclaimer:</strong> Figures reflect 2026 Direct-Growth snapshot data gathered from publicly listed Indian mutual fund screeners for educational demonstration on FinZ. NAVs, AUM, expense ratios, and returns change daily. Mutual fund investments are subject to market risks; read all scheme-related documents carefully before investing. This page is not investment advice.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">FinZ</a>
+    <p>Financial knowledge for a more informed generation.</p>
+    <nav aria-label="Footer navigation">
+      <a href="about.html">About</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="copyright">© 2026 FinZ. Educational project.</p>
+    <p class="disclaimer">FinZ is an educational platform, not an investment adviser. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.</p>
+  </footer>
+
+  <script>
+    // 2026 Snapshot Dataset — Direct Growth Equity Mutual Funds in India
+    const FUNDS = [
+      {
+        id: 'ppfas-flexi',
+        name: 'Parag Parikh Flexi Cap Fund',
+        category: 'Flexi Cap',
+        risk: 'Very High',
+        nav: 95.64,
+        expense: 0.68,
+        ret1y: 0.3,
+        ret3y: 11.1,
+        ret5y: 12.3,
+        ret10y: 18.0,
+        rating: 4,
+        aum: 161562,
+        exitLoad: '2% (< 365d), 1% (365–730d) for >10% units'
+      },
+      {
+        id: 'hdfc-flexi',
+        name: 'HDFC Flexi Cap Fund',
+        category: 'Flexi Cap',
+        risk: 'Very High',
+        nav: 2425.28,
+        expense: 0.74,
+        ret1y: 7.0,
+        ret3y: 14.8,
+        ret5y: 18.9,
+        ret10y: 17.5,
+        rating: 5,
+        aum: 124983,
+        exitLoad: '1% if redeemed within 1 year'
+      },
+      {
+        id: 'axis-multicap',
+        name: 'Axis Multicap Fund',
+        category: 'Flexi Cap',
+        risk: 'Very High',
+        nav: 22.41,
+        expense: 0.89,
+        ret1y: 17.4,
+        ret3y: 17.7,
+        ret5y: 17.5,
+        ret10y: null,
+        rating: 5,
+        aum: 14021,
+        exitLoad: '1% (< 365d) for >10% units'
+      },
+      {
+        id: 'uti-nifty50',
+        name: 'UTI Nifty 50 Index Fund',
+        category: 'Large Cap & Index',
+        risk: 'Very High',
+        nav: 178.08,
+        expense: 0.22,
+        ret1y: -2.5,
+        ret3y: 6.8,
+        ret5y: 9.3,
+        ret10y: 13.3,
+        rating: 2,
+        aum: 32931,
+        exitLoad: 'Nil'
+      },
+      {
+        id: 'nippon-large',
+        name: 'Nippon India Large Cap Fund',
+        category: 'Large Cap & Index',
+        risk: 'Very High',
+        nav: 105.93,
+        expense: 0.81,
+        ret1y: 0.6,
+        ret3y: 10.4,
+        ret5y: 15.0,
+        ret10y: 15.8,
+        rating: 5,
+        aum: 59236,
+        exitLoad: '1% if redeemed within 7 days'
+      },
+      {
+        id: 'invesco-mid',
+        name: 'Invesco India Mid Cap Fund',
+        category: 'Mid Cap',
+        risk: 'Very High',
+        nav: 259.86,
+        expense: 0.72,
+        ret1y: 16.9,
+        ret3y: 22.9,
+        ret5y: 21.0,
+        ret10y: 21.5,
+        rating: 5,
+        aum: 18790,
+        exitLoad: '1% (< 1 yr) for >10% units'
+      },
+      {
+        id: 'motilal-mid',
+        name: 'Motilal Oswal Midcap Fund',
+        category: 'Mid Cap',
+        risk: 'Very High',
+        nav: 120.24,
+        expense: 0.92,
+        ret1y: 4.7,
+        ret3y: 14.2,
+        ret5y: 19.6,
+        ret10y: 18.7,
+        rating: 4,
+        aum: 44187,
+        exitLoad: '1% if redeemed within 365 days'
+      },
+      {
+        id: 'hdfc-mid',
+        name: 'HDFC Mid Cap Fund',
+        category: 'Mid Cap',
+        risk: 'Very High',
+        nav: 230.81,
+        expense: 0.73,
+        ret1y: 3.3,
+        ret3y: 13.4,
+        ret5y: 19.3,
+        ret10y: 18.3,
+        rating: 4,
+        aum: 109847,
+        exitLoad: '1% if redeemed within 1 year'
+      },
+      {
+        id: 'invesco-small',
+        name: 'Invesco India Small Cap Fund',
+        category: 'Small Cap',
+        risk: 'Very High',
+        nav: 59.27,
+        expense: 0.60,
+        ret1y: 26.9,
+        ret3y: 20.8,
+        ret5y: 21.7,
+        ret10y: null,
+        rating: 5,
+        aum: 19297,
+        exitLoad: '1% (< 1 yr) for >10% units'
+      },
+      {
+        id: 'bandhan-small',
+        name: 'Bandhan Small Cap Fund',
+        category: 'Small Cap',
+        risk: 'Very High',
+        nav: 55.87,
+        expense: 0.69,
+        ret1y: 9.4,
+        ret3y: 17.4,
+        ret5y: 19.9,
+        ret10y: null,
+        rating: 5,
+        aum: 38707,
+        exitLoad: '1% if redeemed within 1 year'
+      },
+      {
+        id: 'nippon-small',
+        name: 'Nippon India Small Cap Fund',
+        category: 'Small Cap',
+        risk: 'Very High',
+        nav: 204.82,
+        expense: 0.68,
+        ret1y: 9.7,
+        ret3y: 10.6,
+        ret5y: 17.5,
+        ret10y: 21.3,
+        rating: 4,
+        aum: 82507,
+        exitLoad: '1% if redeemed within 1 year'
+      },
+      {
+        id: 'quant-small',
+        name: 'Quant Small Cap Fund',
+        category: 'Small Cap',
+        risk: 'Very High',
+        nav: 307.47,
+        expense: 0.92,
+        ret1y: 12.0,
+        ret3y: 11.3,
+        ret5y: 18.1,
+        ret10y: 20.1,
+        rating: 4,
+        aum: 35265,
+        exitLoad: '1% if redeemed within 3 months'
+      },
+      {
+        id: 'sbi-health',
+        name: 'SBI Healthcare Opportunities Fund',
+        category: 'Sectoral',
+        risk: 'Very High',
+        nav: 698.29,
+        expense: 0.98,
+        ret1y: 43.6,
+        ret3y: 27.1,
+        ret5y: 23.0,
+        ret10y: 17.9,
+        rating: 5,
+        aum: 6953,
+        exitLoad: '0.50% if redeemed within 15 days'
+      },
+      {
+        id: 'hdfc-defence',
+        name: 'HDFC Defence Fund',
+        category: 'Sectoral',
+        risk: 'Very High',
+        nav: 33.12,
+        expense: 0.87,
+        ret1y: 37.1,
+        ret3y: 30.3,
+        ret5y: null,
+        ret10y: null,
+        rating: null,
+        aum: 12530,
+        exitLoad: '1% if redeemed within 1 year'
+      }
+    ];
+
+    const selects = [0, 1, 2, 3].map(i => document.getElementById('slot' + i));
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('fundSearch');
+    const cmpHead = document.getElementById('cmpHead');
+    const cmpBody = document.getElementById('cmpBody');
+    const allFundsBody = document.getElementById('allFundsBody');
+    const barChartArea = document.getElementById('barChartArea');
+
+    let currentCategory = 'All';
+    let currentQuery = '';
+
+    function getFilteredFunds() {
+      return FUNDS.filter(f => {
+        const matchCat = currentCategory === 'All' || f.category === currentCategory;
+        const matchQ = f.name.toLowerCase().includes(currentQuery.toLowerCase());
+        return matchCat && matchQ;
+      });
+    }
+
+    function populateSelects() {
+      const defaults = ['uti-nifty50', 'ppfas-flexi', 'hdfc-mid', 'invesco-small'];
+      selects.forEach((sel, idx) => {
+        const prev = sel.value || defaults[idx];
+        sel.innerHTML = '';
+        FUNDS.forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.id;
+          opt.textContent = `${f.name} (${f.category})`;
+          sel.appendChild(opt);
+        });
+        sel.value = FUNDS.some(f => f.id === prev) ? prev : FUNDS[idx].id;
+      });
+    }
+
+    function fmtPct(val) {
+      if (val === null || val === undefined) return '—';
+      const cls = val < 0 ? ' class="neg-val"' : '';
+      return `<span${cls}>${val.toFixed(1)}%</span>`;
+    }
+
+    function fmtStars(r) {
+      if (!r) return 'Unrated';
+      return `<span class="stars">${'★'.repeat(r)}${'☆'.repeat(5 - r)}</span> (${r}/5)`;
+    }
+
+    function renderComparison() {
+      const chosen = selects.map(s => FUNDS.find(f => f.id === s.value)).filter(Boolean);
+
+      cmpHead.innerHTML = `
+        <tr>
+          <th>Metric</th>
+          ${chosen.map(f => `<th>${f.name}<small>${f.category}</small></th>`).join('')}
+        </tr>
+      `;
+
+      const minExp = Math.min(...chosen.map(f => f.expense));
+      const max1y = Math.max(...chosen.map(f => f.ret1y ?? -999));
+      const max3y = Math.max(...chosen.map(f => f.ret3y ?? -999));
+      const max5y = Math.max(...chosen.map(f => f.ret5y ?? -999));
+      const maxAum = Math.max(...chosen.map(f => f.aum));
+
+      const rows = [
+        { label: 'NAV (₹)', render: f => `₹${f.nav.toLocaleString('en-IN')}` },
+        {
+          label: 'Expense Ratio',
+          render: f => `${f.expense.toFixed(2)}%${f.expense === minExp ? '<span class="best-tag">Lowest</span>' : ''}`,
+          best: f => f.expense === minExp
+        },
+        {
+          label: '1Y Return',
+          render: f => `${fmtPct(f.ret1y)}${f.ret1y === max1y ? '<span class="best-tag">Best</span>' : ''}`,
+          best: f => f.ret1y === max1y
+        },
+        {
+          label: '3Y Annualised Return',
+          render: f => `${fmtPct(f.ret3y)}${f.ret3y === max3y ? '<span class="best-tag">Best</span>' : ''}`,
+          best: f => f.ret3y === max3y
+        },
+        {
+          label: '5Y Annualised Return',
+          render: f => `${fmtPct(f.ret5y)}${f.ret5y === max5y ? '<span class="best-tag">Best</span>' : ''}`,
+          best: f => f.ret5y === max5y
+        },
+        { label: '10Y Annualised Return', render: f => fmtPct(f.ret10y) },
+        {
+          label: 'Fund Size (AUM)',
+          render: f => `₹${f.aum.toLocaleString('en-IN')} Cr${f.aum === maxAum ? '<span class="best-tag">Largest</span>' : ''}`,
+          best: f => f.aum === maxAum
+        },
+        { label: 'Rating', render: f => fmtStars(f.rating) },
+        { label: 'Risk Level', render: f => `<span class="risk-pill">${f.risk}</span>` },
+        { label: 'Exit Load', render: f => f.exitLoad }
+      ];
+
+      cmpBody.innerHTML = rows.map(row => `
+        <tr>
+          <th>${row.label}</th>
+          ${chosen.map(f => `<td class="${row.best && row.best(f) ? 'best-cell' : ''}">${row.render(f)}</td>`).join('')}
+        </tr>
+      `).join('');
+
+      // Render 3Y vs 5Y Visual Bars
+      const scaleMax = 32;
+      barChartArea.innerHTML = chosen.map(f => {
+        const w3 = f.ret3y ? Math.min(100, Math.max(0, (f.ret3y / scaleMax) * 100)) : 0;
+        const w5 = f.ret5y ? Math.min(100, Math.max(0, (f.ret5y / scaleMax) * 100)) : 0;
+        return `
+          <div class="bar-group">
+            <div class="bar-title">
+              <span>${f.name}</span>
+              <span>3Y: ${f.ret3y !== null ? f.ret3y + '%' : '—'} &nbsp;|&nbsp; 5Y: ${f.ret5y !== null ? f.ret5y + '%' : '—'}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-3y" style="width:${w3}%"></div></div>
+            <div class="bar-track"><div class="bar-fill-5y" style="width:${w5}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDirectory() {
+      const list = getFilteredFunds();
+      if (list.length === 0) {
+        allFundsBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:26px;">No matching funds found.</td></tr>';
+        return;
+      }
+      allFundsBody.innerHTML = list.map(f => `
+        <tr>
+          <td><strong>${f.name}</strong></td>
+          <td>${f.category}</td>
+          <td>₹${f.nav.toLocaleString('en-IN')}</td>
+          <td>${f.expense.toFixed(2)}%</td>
+          <td>${fmtPct(f.ret1y)}</td>
+          <td>${fmtPct(f.ret3y)}</td>
+          <td>${fmtPct(f.ret5y)}</td>
+          <td>₹${f.aum.toLocaleString('en-IN')}</td>
+        </tr>
+      `).join('');
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        currentCategory = btn.dataset.cat;
+        renderDirectory();
+      });
+    });
+
+    searchInput.addEventListener('input', e => {
+      currentQuery = e.target.value;
+      renderDirectory();
+    });
+
+    selects.forEach(sel => sel.addEventListener('change', renderComparison));
+
+    populateSelects();
+    renderComparison();
+    renderDirectory();
+  </script>
+</body>
+</html>

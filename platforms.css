@@ -1,0 +1,243 @@
+/* =========================================================
+   FinZ — Platforms Directory stylesheet
+   Works alongside style.css
+   ========================================================= */
+
+.platforms-hero,
+.platforms-section {
+  padding-left: max(5.5vw, calc((100vw - 1180px) / 2));
+  padding-right: max(5.5vw, calc((100vw - 1180px) / 2));
+}
+
+.platforms-hero {
+  padding-top: 72px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 88% 20%, rgba(186, 241, 124, 0.22), transparent 32%),
+    var(--bg);
+}
+
+.platforms-hero h1 {
+  margin: 0;
+  max-width: 700px;
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5vw, 62px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -2.4px;
+  color: var(--ink);
+}
+
+.platforms-intro {
+  max-width: 580px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.platforms-section {
+  padding-top: 58px;
+  padding-bottom: 72px;
+}
+
+/* Soft clickable platform buttons */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.platform-btn {
+  display: flex;
+  flex-direction: column;
+  min-height: 225px;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(23, 35, 29, 0.08);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgba(23, 35, 29, 0.04);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.platform-btn:hover {
+  transform: translateY(-4px);
+  border-color: rgba(23, 35, 29, 0.22);
+  box-shadow: 0 16px 34px rgba(23, 35, 29, 0.1);
+}
+
+.platform-btn:active {
+  transform: translateY(-1px);
+}
+
+.platform-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.platform-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  opacity: 0.72;
+}
+
+.platform-arrow {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.platform-btn:hover .platform-arrow {
+  transform: translate(2px, -2px);
+  background: #ffffff;
+}
+
+.platform-btn h3 {
+  margin: 22px 0 8px;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.platform-btn p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.68;
+  opacity: 0.8;
+}
+
+.platform-cta {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(23, 35, 29, 0.25);
+}
+
+.platform-btn:hover .platform-cta {
+  text-decoration-color: currentColor;
+}
+
+/* Soft pastel button themes matching FinZ palette */
+.theme-blue   { background: #e8f0fa; color: #1b2c40; }
+.theme-mint   { background: #e2f5dc; color: #1f3322; }
+.theme-purple { background: var(--purple-soft); color: #2b2745; }
+.theme-peach  { background: var(--orange-soft); color: #3d2c1e; }
+.theme-sage   { background: var(--green-soft); color: #213426; }
+.theme-slate  { background: #e9edf0; color: #222c34; }
+.theme-cream  { background: #f4f0e1; color: #332f20; }
+
+/* Checklist callout */
+.platform-checklist {
+  margin-top: 52px;
+  padding: 32px;
+  border-radius: 16px;
+  background: #1b2d23;
+  color: #f2f6ef;
+}
+
+.platform-checklist .eyebrow {
+  color: var(--green);
+}
+
+.platform-checklist h3 {
+  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.9px;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.checklist-item {
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.checklist-item strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--green);
+}
+
+.checklist-item p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #c5d1c6;
+}
+
+.platform-note {
+  max-width: 780px;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .platforms-hero,
+  .platforms-section {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .platform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .platforms-hero,
+  .platforms-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .platforms-hero {
+    padding-top: 48px;
+    padding-bottom: 38px;
+  }
+
+  .platform-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-btn {
+    min-height: 190px;
+  }
+
+  .platform-checklist {
+    padding: 24px 20px;
+  }
+}

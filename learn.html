@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn finance through original visual stories and comics from FinZ — from beginner stories to intermediate money mechanics.">
+  <title>Learn Through Stories | FinZ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Learn page layout — self-contained Netflix-style two-row comic shelf */
+    .learn-page { background:#f5f4ef; color:#172033; }
+    .learn-wrap { width:min(1200px,100%); margin:0 auto; }
+
+    /* Hero */
+    .learn-hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(220,174,85,.18), transparent 30%),
+        linear-gradient(135deg, #101827, #1a2a43 65%, #101827);
+      color:#fff;
+      padding:clamp(4rem,8vw,6.8rem) 24px;
+      text-align:center;
+    }
+    .learn-eyebrow {
+      color:#e6bd70;
+      font-size:.73rem;
+      font-weight:800;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      margin:0 0 1rem;
+    }
+    .learn-hero h1 {
+      color:#fff;
+      font-size:clamp(3rem,7vw,5.6rem);
+      line-height:.98;
+      letter-spacing:-.055em;
+      margin:0 auto 1.35rem;
+    }
+    .learn-hero h1 span { color:#e6bd70; }
+    .learn-hero-copy { max-width:760px; margin:0 auto; }
+    .learn-hero-copy > p:not(.learn-eyebrow) {
+      color:#d4dbe5;
+      font-size:1.06rem;
+      line-height:1.85;
+      margin:0 auto 1rem;
+    }
+    .learn-hero-copy .learn-subline {
+      color:#aeb9c9 !important;
+      font-size:.96rem !important;
+      margin-bottom:1.8rem !important;
+    }
+    .learn-button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:.9rem 1.35rem;
+      border-radius:6px;
+      background:#e6bd70;
+      color:#172033;
+      text-decoration:none;
+      font-weight:850;
+      transition:transform .2s, background .2s;
+    }
+    .learn-button:hover { transform:translateY(-2px); background:#f0cf8e; }
+
+    /* Intro */
+    .learn-intro {
+      padding:clamp(3rem,6vw,5rem) 24px 2.5rem;
+      text-align:center;
+    }
+    .learn-intro h2,
+    .learn-end h2 {
+      font-size:clamp(2rem,4vw,3.1rem);
+      letter-spacing:-.045em;
+      line-height:1.1;
+      margin:0 auto 1rem;
+      color:#172033;
+    }
+    .learn-intro p:not(.learn-eyebrow) {
+      max-width:780px;
+      margin:0 auto;
+      color:#657083;
+      line-height:1.85;
+      font-size:1.02rem;
+    }
+
+    /* Netflix-style Library Rows */
+    .learn-library {
+      padding:2.5rem 24px 5rem;
+      background:#eeece6;
+    }
+    .shelf-section {
+      margin-bottom:3.5rem;
+    }
+    .shelf-section:last-child {
+      margin-bottom:0;
+    }
+    .shelf-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:1.5rem;
+      margin-bottom:1.4rem;
+    }
+    .shelf-head h2 {
+      font-size:clamp(1.6rem,3vw,2.2rem);
+      letter-spacing:-.04em;
+      margin:.25rem 0 .35rem;
+      color:#172033;
+    }
+    .shelf-head p {
+      color:#687386;
+      margin:0;
+      font-size:.95rem;
+      line-height:1.6;
+    }
+    .shelf-badge {
+      flex-shrink:0;
+      padding:.45rem .85rem;
+      border-radius:999px;
+      font-size:.7rem;
+      font-weight:850;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      border:1px solid #c9c4b8;
+      color:#4b5563;
+      background:#fff;
+    }
+    .shelf-badge.is-inter {
+      background:#172033;
+      color:#e6bd70;
+      border-color:#172033;
+    }
+
+    /* Horizontal scroll rail */
+    .learn-rail {
+      display:flex;
+      gap:1.35rem;
+      overflow-x:auto;
+      padding:10px 4px 22px;
+      scroll-snap-type:x mandatory;
+      scrollbar-width:thin;
+      scrollbar-color:#b8a47b transparent;
+    }
+    .learn-rail::-webkit-scrollbar { height:7px; }
+    .learn-rail::-webkit-scrollbar-thumb { background:#c6b897; border-radius:999px; }
+
+    /* Comic Card */
+    .learn-card {
+      flex:0 0 295px;
+      scroll-snap-align:start;
+      text-decoration:none;
+      color:inherit;
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:0 10px 28px rgba(20,30,45,.1);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .learn-card:hover {
+      transform:translateY(-6px);
+      box-shadow:0 20px 40px rgba(20,30,45,.16);
+    }
+
+    /* Cover Poster (supports future <img> easily) */
+    .learn-cover {
+      position:relative;
+      min-height:330px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:1.15rem;
+      overflow:hidden;
+      color:#fff;
+      background:linear-gradient(145deg,#101827,#1d3451 58%,#101827);
+    }
+    .learn-cover .cover-img {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:top;
+      z-index:0;
+    }
+    .learn-cover::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to bottom, rgba(10,16,28,.45), rgba(10,16,28,.15) 45%, rgba(10,16,28,.75));
+      z-index:1;
+      pointer-events:none;
+    }
+    .cover-brand,
+    .cover-art-title,
+    .cover-bottom {
+      position:relative;
+      z-index:2;
+    }
+    .cover-brand {
+      font-size:.66rem;
+      font-weight:900;
+      letter-spacing:.14em;
+      color:#e6bd70;
+    }
+    .cover-art-title {
+      margin:auto 0;
+      text-align:center;
+    }
+    .cover-art-title small {
+      display:block;
+      color:rgba(255,255,255,.8);
+      font-size:.62rem;
+      font-weight:900;
+      letter-spacing:.18em;
+      margin-bottom:.65rem;
+    }
+    .cover-art-title strong {
+      display:block;
+      font-size:1.95rem;
+      line-height:.98;
+      letter-spacing:-.05em;
+      text-transform:uppercase;
+      text-shadow:0 4px 16px rgba(0,0,0,.45);
+    }
+    .cover-art-title em {
+      display:block;
+      margin-top:.7rem;
+      font-size:.68rem;
+      color:#e6bd70;
+      font-style:normal;
+      font-weight:800;
+      letter-spacing:.1em;
+    }
+    .cover-bottom {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#d5dde8;
+      font-size:.64rem;
+      font-weight:800;
+      letter-spacing:.1em;
+    }
+    .cover-play {
+      width:36px;
+      height:36px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:#e6bd70;
+      color:#172033;
+      font-size:.85rem;
+    }
+
+    /* Distinct Poster Color Themes */
+    .theme-navy    { background:radial-gradient(circle at 80% 75%, rgba(219,158,68,.42), transparent 30%), linear-gradient(145deg,#101827,#1d3451 60%,#101827); }
+    .theme-amber   { background:radial-gradient(circle at 75% 25%, rgba(245,158,11,.35), transparent 32%), linear-gradient(145deg,#2c1e10,#5c3a16 60%,#1f150c); }
+    .theme-emerald { background:radial-gradient(circle at 20% 80%, rgba(52,211,153,.35), transparent 34%), linear-gradient(145deg,#0d2b22,#14533f 60%,#0a1f18); }
+    .theme-teal    { background:radial-gradient(circle at 80% 25%, rgba(45,212,191,.3), transparent 32%), linear-gradient(145deg,#102a30,#1b4d56 60%,#0c1f24); }
+    .theme-indigo  { background:radial-gradient(circle at 75% 75%, rgba(129,140,248,.35), transparent 34%), linear-gradient(145deg,#1a1b3a,#312e68 60%,#14152e); }
+    .theme-forest  { background:radial-gradient(circle at 80% 20%, rgba(186,241,124,.28), transparent 32%), linear-gradient(145deg,#13241c,#234232 60%,#0e1a14); }
+    .theme-slate   { background:radial-gradient(circle at 25% 25%, rgba(148,163,184,.28), transparent 32%), linear-gradient(145deg,#1e293b,#334155 60%,#0f172a); }
+    .theme-crimson { background:radial-gradient(circle at 80% 70%, rgba(248,113,113,.35), transparent 32%), linear-gradient(145deg,#2f1116,#631d25 60%,#1f0b0e); }
+    .theme-plum    { background:radial-gradient(circle at 75% 25%, rgba(192,132,252,.3), transparent 32%), linear-gradient(145deg,#271535,#4a2361 60%,#1b0f26); }
+    .theme-bronze  { background:radial-gradient(circle at 25% 80%, rgba(251,191,36,.3), transparent 32%), linear-gradient(145deg,#231f1a,#493e2e 60%,#171410); }
+
+    /* Card text body */
+    .learn-card-info {
+      padding:1.2rem 1.25rem 1.35rem;
+      display:flex;
+      flex-direction:column;
+      flex:1;
+    }
+    .learn-card-meta {
+      color:#87909c;
+      font-size:.64rem;
+      font-weight:850;
+      letter-spacing:.11em;
+    }
+    .learn-card-info h3 {
+      margin:.45rem 0 .35rem;
+      font-size:1.28rem;
+      color:#172033;
+      line-height:1.2;
+    }
+    .learn-card-info p {
+      margin:0 0 1rem;
+      color:#687386;
+      font-size:.88rem;
+      line-height:1.58;
+    }
+    .learn-card-link {
+      margin-top:auto;
+      color:#956619;
+      font-size:.84rem;
+      font-weight:850;
+    }
+
+    /* Footer CTA */
+    .learn-end {
+      text-align:center;
+      padding:4.5rem 24px;
+      background:#111b2c;
+      color:#fff;
+    }
+    .learn-end h2 { color:#fff; }
+    .learn-end p:not(.learn-eyebrow) {
+      max-width:620px;
+      margin:0 auto 1.5rem;
+      color:#c2cad5;
+      line-height:1.75;
+    }
+
+    @media(max-width:680px) {
+      .learn-hero { padding:3.6rem 20px; }
+      .shelf-head { flex-direction:column; align-items:flex-start; }
+      .learn-card { flex:0 0 265px; }
+      .learn-cover { min-height:295px; }
+    }
+  </style>
+</head>
+<body class="learn-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">FinZ</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="platforms.html">Investment Platforms</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="learn-hero">
+      <div class="learn-wrap learn-hero-copy">
+        <p class="learn-eyebrow">FINZ COMICS · FINANCE, REIMAGINED</p>
+        <h1>Big ideas.<br><span>Better stories.</span></h1>
+        <p>Finance can feel complicated when it is buried in jargon, charts and textbooks. So we're taking a different route: original illustrated comic stories that turn important money concepts into characters, choices and consequences.</p>
+        <p class="learn-subline">Start with Beginner Reads for story-first intuition, then level up to Intermediate Reads for real-world numbers and mechanics.</p>
+        <a class="learn-button" href="#comic-library">Explore the comics&nbsp; ↓</a>
+      </div>
+    </section>
+
+    <section class="learn-intro">
+      <div class="learn-wrap">
+        <p class="learn-eyebrow">A DIFFERENT WAY TO LEARN</p>
+        <h2>Not a course. A series you want to binge.</h2>
+        <p>Every FinZ comic begins with a relatable situation. Follow characters as they face decisions, challenge assumptions, and uncover the financial principles behind them — one panel at a time.</p>
+      </div>
+    </section>
+
+    <section class="learn-library" id="comic-library">
+      <div class="learn-wrap">
+
+        <!-- ROW 1: BEGINNER READS -->
+        <div class="shelf-section">
+          <div class="shelf-head">
+            <div>
+              <p class="learn-eyebrow" style="color:#956619; margin-bottom:.35rem;">SEASON 01 · STORY-FIRST</p>
+              <h2>Beginner Reads</h2>
+              <p>Everyday stories with zero jargon — build strong money instincts from scratch.</p>
+            </div>
+            <span class="shelf-badge">5 Episodes · Easy</span>
+          </div>
+
+          <div class="learn-rail">
+            <!-- EP 01 -->
+            <a class="learn-card" href="comic1/comic1.html" aria-label="Read The Growth Choice comic">
+              <div class="learn-cover theme-navy">
+                <!-- To attach an image later, uncomment below:
+                <img class="cover-img" src="comic1/cover.jpg" alt="The Growth Choice cover">
+                -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 01</span>
+                <div class="cover-art-title">
+                  <small>DRAMA</small>
+                  <strong>The<br>Growth<br>Choice</strong>
+                  <em>LINEAR VS. COMPOUNDING</em>
+                </div>
+                <div class="cover-bottom"><span>5 PARTS · 5 MIN</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 01 · COMPOUNDING</div>
+                <h3>The Growth Choice</h3>
+                <p>Two approaches to growth. One decision that changes how Arjun sees his financial future.</p>
+                <span class="learn-card-link">Read the comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 02 -->
+            <a class="learn-card" href="comic2/comic2.html" aria-label="The Silent Thief comic">
+              <div class="learn-cover theme-amber">
+                <!-- <img class="cover-img" src="comic2/cover.jpg" alt="The Silent Thief cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 02</span>
+                <div class="cover-art-title">
+                  <small>MYSTERY</small>
+                  <strong>The<br>Silent<br>Thief</strong>
+                  <em>INFLATION &amp; VALUE</em>
+                </div>
+                <div class="cover-bottom"><span>4 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 02 · INFLATION</div>
+                <h3>The Silent Thief</h3>
+                <p>Arjun locks ₹1 lakh safely away for 10 years — only to discover why it buys far less than before.</p>
+                <span class="learn-card-link">Read the comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 03 -->
+            <a class="learn-card" href="comic3/comic3.html" aria-label="The 500 Plot Twist comic">
+              <div class="learn-cover theme-emerald">
+                <!-- <img class="cover-img" src="comic3/cover.jpg" alt="The ₹500 Plot Twist cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 03</span>
+                <div class="cover-art-title">
+                  <small>SLICE OF LIFE</small>
+                  <strong>The ₹500<br>Plot<br>Twist</strong>
+                  <em>STARTING EARLY</em>
+                </div>
+                <div class="cover-bottom"><span>4 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 03 · SIP BASICS</div>
+                <h3>The ₹500 Plot Twist</h3>
+                <p>Meera waits for a big salary to invest. Her roommate quietly starts a ₹500 SIP in college.</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 04 -->
+            <a class="learn-card" href="comic4/comic4.html" aria-label="The Two Chai Stalls comic">
+              <div class="learn-cover theme-teal">
+                <!-- <img class="cover-img" src="comic4/cover.jpg" alt="The Two Chai Stalls cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 04</span>
+                <div class="cover-art-title">
+                  <small>FABLE</small>
+                  <strong>The Two<br>Chai<br>Stalls</strong>
+                  <em>DIVERSIFICATION</em>
+                </div>
+                <div class="cover-bottom"><span>4 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 04 · RISK</div>
+                <h3>The Two Chai Stalls</h3>
+                <p>One friend bets everything on a hot tip; the other splits across ideas. Then exam week hits.</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 05 -->
+            <a class="learn-card" href="comic5/comic5.html" aria-label="The Rainy Day Umbrella comic">
+              <div class="learn-cover theme-indigo">
+                <!-- <img class="cover-img" src="comic5/cover.jpg" alt="The Rainy Day Umbrella cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 05</span>
+                <div class="cover-art-title">
+                  <small>SURVIVAL</small>
+                  <strong>The Rainy<br>Day<br>Umbrella</strong>
+                  <em>EMERGENCY FUND</em>
+                </div>
+                <div class="cover-bottom"><span>4 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 05 · LIQUIDITY</div>
+                <h3>The Rainy Day Umbrella</h3>
+                <p>A laptop crash and clinic bill hit in the same week. Only one friend doesn’t have to borrow.</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ROW 2: INTERMEDIATE READS -->
+        <div class="shelf-section">
+          <div class="shelf-head">
+            <div>
+              <p class="learn-eyebrow" style="color:#254333; margin-bottom:.35rem;">SEASON 02 · DEEPER MECHANICS</p>
+              <h2>Intermediate Reads</h2>
+              <p>Sharper stories with real numbers, hidden fees, and how financial products actually work.</p>
+            </div>
+            <span class="shelf-badge is-inter">5 Episodes · Technical</span>
+          </div>
+
+          <div class="learn-rail">
+            <!-- EP 06 -->
+            <a class="learn-card" href="comic6/comic6.html" aria-label="The Hidden 1% Leak comic">
+              <div class="learn-cover theme-forest">
+                <!-- <img class="cover-img" src="comic6/cover.jpg" alt="The Hidden 1% Leak cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 06</span>
+                <div class="cover-art-title">
+                  <small>DETECTIVE</small>
+                  <strong>The<br>Hidden<br>1% Leak</strong>
+                  <em>EXPENSE RATIO</em>
+                </div>
+                <div class="cover-bottom"><span>6 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 06 · DIRECT VS REGULAR</div>
+                <h3>The Hidden 1% Leak</h3>
+                <p>Twin sisters pick the same fund — one Regular, one Direct. Where did lakhs quietly vanish?</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 07 -->
+            <a class="learn-card" href="comic7/comic7.html" aria-label="Cheap Price, Expensive Mistake comic">
+              <div class="learn-cover theme-slate">
+                <!-- <img class="cover-img" src="comic7/cover.jpg" alt="Cheap Price, Expensive Mistake cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 07</span>
+                <div class="cover-art-title">
+                  <small>MYTH-BUSTER</small>
+                  <strong>Cheap<br>Price,<br>Big Trap</strong>
+                  <em>UNDERSTANDING NAV</em>
+                </div>
+                <div class="cover-bottom"><span>5 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 07 · NAV MYTH</div>
+                <h3>Cheap Price, Expensive Mistake</h3>
+                <p>Why a ₹10 NAV mutual fund isn’t "cheaper" than a ₹120 NAV fund — explained with pizza math.</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 08 -->
+            <a class="learn-card" href="comic8/comic8.html" aria-label="Swipe Now, Cry Later comic">
+              <div class="learn-cover theme-crimson">
+                <!-- <img class="cover-img" src="comic8/cover.jpg" alt="Swipe Now, Cry Later cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 08</span>
+                <div class="cover-art-title">
+                  <small>THRILLER</small>
+                  <strong>Swipe Now,<br>Cry<br>Later</strong>
+                  <em>APR &amp; REVOLVING DEBT</em>
+                </div>
+                <div class="cover-bottom"><span>6 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 08 · CREDIT DEBT</div>
+                <h3>Swipe Now, Cry Later</h3>
+                <p>Paying only the "minimum due" flips compounding against you and doubles a phone bill.</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 09 -->
+            <a class="learn-card" href="comic9/comic9.html" aria-label="Red Day in the Group Chat comic">
+              <div class="learn-cover theme-plum">
+                <!-- <img class="cover-img" src="comic9/cover.jpg" alt="Red Day in the Group Chat cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 09</span>
+                <div class="cover-art-title">
+                  <small>PSYCHOLOGY</small>
+                  <strong>Red Day<br>in the<br>Group Chat</strong>
+                  <em>CAGR &amp; VOLATILITY</em>
+                </div>
+                <div class="cover-bottom"><span>6 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 09 · BENCHMARKS</div>
+                <h3>Red Day in the Group Chat</h3>
+                <p>The market dips 12% and everyone panics — until Priya zooms out to a 10-year CAGR chart.</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+
+            <!-- EP 10 -->
+            <a class="learn-card" href="comic10/comic10.html" aria-label="The Allocation Blueprint comic">
+              <div class="learn-cover theme-bronze">
+                <!-- <img class="cover-img" src="comic10/cover.jpg" alt="The Allocation Blueprint cover"> -->
+                <span class="cover-brand">FINZ ORIGINAL · EP 10</span>
+                <div class="cover-art-title">
+                  <small>STRATEGY</small>
+                  <strong>The<br>Allocation<br>Blueprint</strong>
+                  <em>EQUITY · DEBT · CASH</em>
+                </div>
+                <div class="cover-bottom"><span>6 MIN READ</span><span class="cover-play" aria-hidden="true">▶</span></div>
+              </div>
+              <div class="learn-card-info">
+                <div class="learn-card-meta">EP 10 · ASSET ALLOCATION</div>
+                <h3>The Allocation Blueprint</h3>
+                <p>Re-engineering your mix of equity, debt, and cash to match when you actually need the money.</p>
+                <span class="learn-card-link">Read the Comic →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="learn-end">
+      <div class="learn-wrap">
+        <p class="learn-eyebrow">CURIOSITY IS A GOOD INVESTMENT</p>
+        <h2>Start with Episode 01.</h2>
+        <p>Five comic pages. One big idea. A new way to look at how money grows.</p>
+        <a class="learn-button" href="comic1/comic1.html">Read The Growth Choice&nbsp; →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">FinZ</a>
+    <p>Financial knowledge for a more informed generation.</p>
+    <nav aria-label="Footer navigation">
+      <a href="about.html">About</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="compare.html">Compare Funds</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="copyright">© 2026 FinZ. Educational project.</p>
+    <p class="disclaimer">FinZ is an educational platform, not an investment adviser. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.</p>
+  </footer>
+</body>
+</html>
